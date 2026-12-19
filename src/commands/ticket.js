@@ -27,10 +27,10 @@ const data = new SlashCommandBuilder()
           .setDescription('How urgent it is')
           .setRequired(true)
           .addChoices(
-            { name: '🟢 Low', value: 'low' },
-            { name: '⚪ Normal', value: 'normal' },
-            { name: '🟠 High', value: 'high' },
-            { name: '🔴 Urgent', value: 'urgent' },
+            { name: 'Low', value: 'low' },
+            { name: 'Normal', value: 'normal' },
+            { name: 'High', value: 'high' },
+            { name: 'Urgent', value: 'urgent' },
           ),
       ),
   )

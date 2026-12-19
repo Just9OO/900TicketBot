@@ -70,7 +70,7 @@ function renderAttachment(a) {
   if (a.image) {
     return `<a href="${url}" target="_blank" rel="noopener noreferrer"><img class="att" src="${url}" alt="${name}" loading="lazy"></a>`;
   }
-  return `<div class="file">📎 <a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a></div>`;
+  return `<div class="file"><a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a></div>`;
 }
 
 const GROUP_WINDOW_MS = 7 * 60 * 1000;
@@ -87,7 +87,7 @@ function renderMessages(messages) {
     if (m.content) body.push(`<div class="txt">${formatContent(m.content)}</div>`);
     for (const a of m.attachments ?? []) body.push(renderAttachment(a));
     for (const e of m.embeds ?? []) body.push(renderEmbed(e));
-    for (const s of m.stickers ?? []) body.push(`<div class="file">🏷️ Sticker: ${esc(s)}</div>`);
+    for (const s of m.stickers ?? []) body.push(`<div class="file">Sticker: ${esc(s)}</div>`);
     if (!body.length) continue;
 
     if (grouped) {

@@ -90,14 +90,14 @@ const handlers = {
     const lines = rows.map(
       (a) =>
         `**#${a.id}** ${ui.trunc(a.title, 80)}` +
-        (a.keywords ? `\n└ 🔎 ${ui.trunc(a.keywords, 80)}` : '') +
-        (a.topic_id ? `${a.keywords ? ' · ' : '\n└ '}🔗 topic #${a.topic_id}` : ''),
+        (a.keywords ? `\n└ ${ui.trunc(a.keywords, 80)}` : '') +
+        (a.topic_id ? `${a.keywords ? ' · ' : '\n└ '}topic #${a.topic_id}` : ''),
     );
     return i.editReply({
       embeds: [
         new EmbedBuilder()
           .setColor(colors.primary)
-          .setTitle(`📚 Help articles (${rows.length}/${knowledge.MAX_ARTICLES})`)
+          .setTitle(`Help articles (${rows.length}/${knowledge.MAX_ARTICLES})`)
           .setDescription(ui.trunc(lines.join('\n'), 4000)),
       ],
     });

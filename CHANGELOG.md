@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+- Plainer Discord UI: emojis removed from embeds, buttons and menus. Topic emojis you set yourself are unchanged.
+- README rewritten, banner redrawn.
+
+### Removed
+- Contributing guide, security policy, Dependabot config, issue and PR templates, and the `check` script. CI now runs `node --check` on every source file.
+
 ## [3.0.0]
 
 **Added**

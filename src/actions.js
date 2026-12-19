@@ -104,7 +104,7 @@ async function info(i) {
   if (!ticket) return;
   const embed = new EmbedBuilder()
     .setColor(ui.statusColor(ticket))
-    .setTitle(`ℹ️ ${label(ticket)}`)
+    .setTitle(`ℹ${label(ticket)}`)
     .addFields(
       { name: 'Opened by', value: `<@${ticket.owner_id}>`, inline: true },
       { name: 'Status', value: ui.statusText(ticket), inline: true },

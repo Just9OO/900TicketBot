@@ -33,25 +33,25 @@ module.exports = {
 
     const totalOpen = count.ticket.open + count.application.open;
     const totalClosed = count.ticket.closed + count.application.closed;
-    const medals = ['🥇', '🥈', '🥉'];
+    const medals = ['', '', ''];
     const bar = (avg) => `${ui.stars(Math.round(avg))}\n${ui.meter(avg, 5)}  **${avg.toFixed(2)}** / 5`;
 
     const embed = new EmbedBuilder()
       .setColor(colors.primary)
-      .setTitle(`📊 Ticket stats · ${ui.trunc(i.guild.name, 200)}`)
+      .setTitle(`Ticket stats · ${ui.trunc(i.guild.name, 200)}`)
       .setDescription(`**${totalOpen}** open · **${totalClosed}** closed · **${week}** closed in the last 7 days`)
       .addFields(
-        { name: '🎫 Tickets', value: `🟢 ${count.ticket.open} open\n🔴 ${count.ticket.closed} closed\n${ui.meter(count.ticket.closed, count.ticket.open + count.ticket.closed)}`, inline: true },
-        { name: '📋 Applications', value: `🟢 ${count.application.open} open\n🔴 ${count.application.closed} closed\n${ui.meter(count.application.closed, count.application.open + count.application.closed)}`, inline: true },
+        { name: 'Tickets', value: `${count.ticket.open} open\n${count.ticket.closed} closed\n${ui.meter(count.ticket.closed, count.ticket.open + count.ticket.closed)}`, inline: true },
+        { name: 'Applications', value: `${count.application.open} open\n${count.application.closed} closed\n${ui.meter(count.application.closed, count.application.open + count.application.closed)}`, inline: true },
         {
-          name: '⭐ Rating',
+          name: 'Rating',
           value: ratings.n ? `${bar(ratings.avg)}\nfrom ${ratings.n} rating${ratings.n === 1 ? '' : 's'}` : 'No ratings yet',
           inline: true,
         },
       );
     if (staff.length) {
       embed.addFields({
-        name: '🏆 Top rated staff',
+        name: 'Top rated staff',
         value: staff.map((s, n) => `${medals[n] ?? `${n + 1}.`} <@${s.claimed_by}> · ${s.avg.toFixed(2)} / 5 (${s.n})`).join('\n'),
       });
     }

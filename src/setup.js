@@ -96,10 +96,10 @@ function homeScreen(guildId) {
   });
   const embed = new EmbedBuilder()
     .setColor(colors.primary)
-    .setTitle('🎛️ Ticket setup')
+    .setTitle('Ticket setup')
     .setDescription(
       rows.length
-        ? `${ui.trunc(lines.join('\n'), 3000)}\n\n➕ **New panel** builds another one.\n📂 The menu below edits the look, questions and topics of an existing panel.`
+        ? `${ui.trunc(lines.join('\n'), 3000)}\n\n**New panel** builds another one.\nThe menu below edits the look, questions and topics of an existing panel.`
         : 'No panels yet.\n\nPress **New panel** to build your first one. You pick the channel and staff role, write the text, and see a live preview before anything is posted.',
     )
     .setFooter({ text: 'Only you can see this screen. It closes itself after 30 minutes of no activity.' });
@@ -109,7 +109,7 @@ function homeScreen(guildId) {
       new ActionRowBuilder().addComponents(
         new StringSelectMenuBuilder()
           .setCustomId(id('pick'))
-          .setPlaceholder('📂 Edit an existing panel…')
+          .setPlaceholder('Edit an existing panel…')
           .addOptions(
             rows.map((p) => ({
               label: ui.trunc(`Panel #${p.id} - ${p.type}${p.title ? ` - ${p.title}` : ''}`, 100),
@@ -123,7 +123,7 @@ function homeScreen(guildId) {
   }
   components.push(
     new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(id('new')).setLabel('New panel').setEmoji('➕').setStyle(ButtonStyle.Success),
+      new ButtonBuilder().setCustomId(id('new')).setLabel('New panel').setStyle(ButtonStyle.Success),
     ),
   );
   return { embeds: [embed], components };
@@ -139,32 +139,32 @@ function summaryEmbed(d) {
   const missing = [!d.staffRoleId && 'a staff role', d.mode === 'new' && !d.channelId && 'a channel to post in'].filter(Boolean);
   const embed = new EmbedBuilder()
     .setColor(missing.length ? colors.warn : colors.neutral)
-    .setTitle(d.mode === 'new' ? '🆕 New panel' : `✏️ Editing panel #${d.panelId}`)
-    .setDescription(`${crumbs}${missing.length ? `\n⚠️ Still needed: ${missing.join(' and ')}.` : '\n✅ Ready. Press the green button when you are happy with the preview.'}`)
+    .setTitle(d.mode === 'new' ? 'New panel' : `Editing panel #${d.panelId}`)
+    .setDescription(`${crumbs}${missing.length ? `\nStill needed: ${missing.join(' and ')}.` : '\nReady. Press the green button when you are happy with the preview.'}`)
     .addFields(
-      { name: '🏷️ Type', value: TYPE_INFO[d.type][0], inline: true },
-      { name: '🛡️ Staff role', value: d.staffRoleId ? `<@&${d.staffRoleId}>` : '*not set*', inline: true },
-      { name: '📣 Posts in', value: d.channelId ? `<#${d.channelId}>` : '*not set*', inline: true },
-      { name: '📄 Transcripts', value: d.transcriptChannelId ? `<#${d.transcriptChannelId}>` : 'none', inline: true },
+      { name: 'Type', value: TYPE_INFO[d.type][0], inline: true },
+      { name: 'Staff role', value: d.staffRoleId ? `<@&${d.staffRoleId}>` : '*not set*', inline: true },
+      { name: 'Posts in', value: d.channelId ? `<#${d.channelId}>` : '*not set*', inline: true },
+      { name: 'Transcripts', value: d.transcriptChannelId ? `<#${d.transcriptChannelId}>` : 'none', inline: true },
       {
-        name: '📁 Tickets go in',
+        name: 'Tickets go in',
         value: d.categoryId ? `<#${d.categoryId}>` : d.createCategories ? 'a new category per topic' : 'next to the panel',
         inline: true,
       },
-      { name: '🙋 Claim · ⭐ Ratings', value: `${yes(d.claim)} · ${yes(d.survey)}`, inline: true },
-      { name: '📚 Help articles', value: d.kbMode, inline: true },
+      { name: 'Claim · Ratings', value: `${yes(d.claim)} · ${yes(d.survey)}`, inline: true },
+      { name: 'Help articles', value: d.kbMode, inline: true },
       {
-        name: '📝 Form',
+        name: 'Form',
         value: d.type === 'form' || d.formEnabled || questions.length ? `on${questions.length ? `, ${questions.length} question(s)` : ''}` : 'off',
         inline: true,
       },
-      { name: '🔢 Ticket limit', value: `${d.maxTickets} per member`, inline: true },
+      { name: 'Ticket limit', value: `${d.maxTickets} per member`, inline: true },
     );
   const lines = d.topics.map((t, n) => {
     const own = panels.asList(t.questions)?.length;
     return `${n === d.selected && d.page === 'topics' ? '▶ ' : '• '}${t.emoji ?? ''} **${ui.trunc(t.label, 60)}**${t.kind === 'application' ? ' (application)' : ''}${own ? ` · ${own} question(s)` : ''}`;
   });
-  embed.addFields({ name: `📑 Topics (${d.topics.length})`, value: ui.trunc(lines.join('\n'), 1000) });
+  embed.addFields({ name: `Topics (${d.topics.length})`, value: ui.trunc(lines.join('\n'), 1000) });
   return embed;
 }
 
@@ -174,7 +174,7 @@ function mainRows(d) {
     new ActionRowBuilder().addComponents(
       new StringSelectMenuBuilder()
         .setCustomId(id('type', d.token))
-        .setPlaceholder('🏷️ Panel type')
+        .setPlaceholder('Panel type')
         .addOptions(
           Object.entries(TYPE_INFO).map(([value, [label, description]]) =>
             new StringSelectMenuOptionBuilder().setLabel(label).setValue(value).setDescription(description).setDefault(d.type === value),
@@ -182,55 +182,54 @@ function mainRows(d) {
         ),
     ),
   );
-  const role = new RoleSelectMenuBuilder().setCustomId(id('role', d.token)).setPlaceholder('🛡️ Staff role (who can see tickets)').setMinValues(1).setMaxValues(1);
+  const role = new RoleSelectMenuBuilder().setCustomId(id('role', d.token)).setPlaceholder('Staff role (who can see tickets)').setMinValues(1).setMaxValues(1);
   if (d.staffRoleId) role.setDefaultRoles(d.staffRoleId);
   rows.push(new ActionRowBuilder().addComponents(role));
 
   if (d.mode === 'new') {
     const channel = new ChannelSelectMenuBuilder()
-      .setCustomId(id('chan', d.token)).setPlaceholder('📣 Channel to post the panel in')
+      .setCustomId(id('chan', d.token)).setPlaceholder('Channel to post the panel in')
       .setChannelTypes(TEXT_TYPES).setMinValues(1).setMaxValues(1);
     if (d.channelId) channel.setDefaultChannels(d.channelId);
     rows.push(new ActionRowBuilder().addComponents(channel));
   }
   const transcript = new ChannelSelectMenuBuilder()
-    .setCustomId(id('tr', d.token)).setPlaceholder('📄 Transcript channel (optional)')
+    .setCustomId(id('tr', d.token)).setPlaceholder('Transcript channel (optional)')
     .setChannelTypes(TEXT_TYPES).setMinValues(0).setMaxValues(1);
   if (d.transcriptChannelId) transcript.setDefaultChannels(d.transcriptChannelId);
   rows.push(new ActionRowBuilder().addComponents(transcript));
 
   rows.push(
     new ActionRowBuilder().addComponents(
-      button('mo', d.token, 'text', 'Text & look', '✏️', ButtonStyle.Primary),
-      button('nav', d.token, 'settings', 'Settings', '⚙️', ButtonStyle.Secondary),
-      button('nav', d.token, 'topics', 'Topics', '📑', ButtonStyle.Secondary),
+      button('mo', d.token, 'text', 'Text & look', ButtonStyle.Primary),
+      button('nav', d.token, 'settings', 'Settings', ButtonStyle.Secondary),
+      button('nav', d.token, 'topics', 'Topics', ButtonStyle.Secondary),
       saveButton(d),
-      button('close', d.token, null, 'Close', '✖️', ButtonStyle.Secondary),
+      button('close', d.token, null, 'Close', ButtonStyle.Secondary),
     ),
   );
   return rows;
 }
 
-function button(action, token, arg, label, emoji, style) {
-  const b = new ButtonBuilder().setCustomId(arg ? id(action, token, arg) : id(action, token)).setLabel(label).setStyle(style);
-  return emoji ? b.setEmoji(emoji) : b;
+function button(action, token, arg, label, style) {
+  return new ButtonBuilder().setCustomId(arg ? id(action, token, arg) : id(action, token)).setLabel(label).setStyle(style);
 }
-const saveButton = (d) => button('save', d.token, null, d.mode === 'new' ? 'Post panel' : 'Save changes', '✅', ButtonStyle.Success);
+const saveButton = (d) => button('save', d.token, null, d.mode === 'new' ? 'Post panel' : 'Save changes', ButtonStyle.Success);
 
 function toggle(d, key, label, value) {
-  return button('tog', d.token, key, `${label}: ${yes(value)}`, null, value ? ButtonStyle.Success : ButtonStyle.Secondary);
+  return button('tog', d.token, key, `${label}: ${yes(value)}`, value ? ButtonStyle.Success : ButtonStyle.Secondary);
 }
 
 function settingsRows(d) {
   const kb = new StringSelectMenuBuilder()
-    .setCustomId(id('kb', d.token)).setPlaceholder('📚 When to show help articles')
+    .setCustomId(id('kb', d.token)).setPlaceholder('When to show help articles')
     .addOptions(
       [['inside', 'Inside the new ticket'], ['before', 'Before the ticket is created'], ['off', 'Never']].map(([value, label]) =>
         new StringSelectMenuOptionBuilder().setLabel(label).setValue(value).setDefault(d.kbMode === value),
       ),
     );
   const category = new ChannelSelectMenuBuilder()
-    .setCustomId(id('cat', d.token)).setPlaceholder('📁 One shared category for tickets (optional)')
+    .setCustomId(id('cat', d.token)).setPlaceholder('One shared category for tickets (optional)')
     .setChannelTypes([ChannelType.GuildCategory]).setMinValues(0).setMaxValues(1);
   if (d.categoryId) category.setDefaultChannels(d.categoryId);
 
@@ -245,8 +244,8 @@ function settingsRows(d) {
     new ActionRowBuilder().addComponents(kb),
     new ActionRowBuilder().addComponents(category),
     new ActionRowBuilder().addComponents(
-      button('mo', d.token, 'limits', 'Form & limits', '📝', ButtonStyle.Primary),
-      button('nav', d.token, 'main', 'Back', '⬅️', ButtonStyle.Secondary),
+      button('mo', d.token, 'limits', 'Form & limits', ButtonStyle.Primary),
+      button('nav', d.token, 'main', 'Back', ButtonStyle.Secondary),
       saveButton(d),
     ),
   ];
@@ -254,7 +253,7 @@ function settingsRows(d) {
 
 function topicsRows(d) {
   const select = new StringSelectMenuBuilder()
-    .setCustomId(id('tsel', d.token)).setPlaceholder('📑 Pick a topic to edit')
+    .setCustomId(id('tsel', d.token)).setPlaceholder('Pick a topic to edit')
     .addOptions(
       d.topics.map((t, n) => {
         const option = new StringSelectMenuOptionBuilder().setLabel(ui.trunc(t.label, 100)).setValue(String(n)).setDefault(n === d.selected);
@@ -265,15 +264,15 @@ function topicsRows(d) {
   return [
     new ActionRowBuilder().addComponents(select),
     new ActionRowBuilder().addComponents(
-      button('mo', d.token, 'topic', 'Edit', '✏️', ButtonStyle.Primary),
-      button('mo', d.token, 'add', 'Add topic', '➕', ButtonStyle.Success),
-      button('tdel', d.token, null, 'Remove', '🗑️', ButtonStyle.Danger),
-      button('tup', d.token, null, 'Up', '⬆️', ButtonStyle.Secondary),
-      button('tdn', d.token, null, 'Down', '⬇️', ButtonStyle.Secondary),
+      button('mo', d.token, 'topic', 'Edit', ButtonStyle.Primary),
+      button('mo', d.token, 'add', 'Add topic', ButtonStyle.Success),
+      button('tdel', d.token, null, 'Remove', ButtonStyle.Danger),
+      button('tup', d.token, null, 'Up', ButtonStyle.Secondary),
+      button('tdn', d.token, null, 'Down', ButtonStyle.Secondary),
     ),
     new ActionRowBuilder().addComponents(
-      button('tkind', d.token, null, `Kind: ${d.topics[d.selected]?.kind ?? 'ticket'}`, '📋', ButtonStyle.Secondary),
-      button('nav', d.token, 'main', 'Back', '⬅️', ButtonStyle.Secondary),
+      button('tkind', d.token, null, `Kind: ${d.topics[d.selected]?.kind ?? 'ticket'}`, ButtonStyle.Secondary),
+      button('nav', d.token, 'main', 'Back', ButtonStyle.Secondary),
       saveButton(d),
     ),
   ];
@@ -383,7 +382,7 @@ function applyModal(d, which, i, index) {
   const label = get('label');
   if (!label) return 'The topic needs a label.';
   const emoji = get('emoji');
-  if (emoji && !topicsLib.isEmoji(emoji)) return 'That is not an emoji. Use a normal emoji like 🎫.';
+  if (emoji && !topicsLib.isEmoji(emoji)) return 'That is not an emoji. Use a normal emoji or a custom one like <:name:123456789012345678>.';
   const style = topicsLib.normalizeStyle(get('style'));
   if (style === undefined) return 'The button color must be blue, gray, green or red.';
   const parsed = topicsLib.parseQuestions(get('questions'));
@@ -424,7 +423,7 @@ async function save(i, d, token) {
   const text =
     d.mode === 'new'
       ? `Panel **#${result.panelId}** posted in <#${d.channelId}>.${made}\nRun \`/setup\` any time to change it.`
-      : `Panel **#${d.panelId}** saved.${made}${result.refreshed ? '' : '\n⚠️ I could not update the panel message. Check that it still exists.'}`;
+      : `Panel **#${d.panelId}** saved.${made}${result.refreshed ? '' : '\nI could not update the panel message. Check that it still exists.'}`;
   return i.editReply({ embeds: [ui.ok(text)], components: [] });
 }
 

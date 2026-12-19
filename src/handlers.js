@@ -48,7 +48,7 @@ async function begin(i, panel, topic, details, update = false) {
     if (articles.length) {
       const token = knowledge.stash({ userId: i.user.id, topicId: topic.id, details });
       const gate = {
-        content: '📚 These articles may already answer your question:',
+        content: 'These articles may already answer your question:',
         embeds: articles.map((a) => ui.kbEmbed(a, 1200)),
         components: ui.kbGateButtons(token),
       };
@@ -198,7 +198,7 @@ const routes = {
   },
   async kbdone(i, [token]) {
     knowledge.take(token, i.user.id);
-    return i.update({ content: 'Glad we could help! 🎉', embeds: [], components: [] });
+    return i.update({ content: 'Glad we could help!', embeds: [], components: [] });
   },
   kbadd: (i) => commands.get('articles').submitArticle(i),
 

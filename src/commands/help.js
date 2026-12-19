@@ -16,11 +16,11 @@ const block = (lines) => `\`\`\`\n${lines.join('\n')}\n\`\`\``;
 
 const embed = new EmbedBuilder()
   .setColor(colors.primary)
-  .setTitle('🎫 Ticket Bot')
+  .setTitle('Ticket Bot')
   .setDescription('Everything you can do, grouped by job. **New here? Run `/setup`.**')
   .addFields(
     {
-      name: '🎛️ Build panels  ·  Manage Server',
+      name: 'Build panels  ·  Manage Server',
       value: block([
         '/setup                  guided editor with live preview',
         '/panel create          post a panel from options',
@@ -31,7 +31,7 @@ const embed = new EmbedBuilder()
       ]),
     },
     {
-      name: '🎟️ Inside a ticket  ·  staff',
+      name: 'Inside a ticket  ·  staff',
       value: block([
         '/claim  /close         the two everyday shortcuts',
         '/ticket info           details of this ticket',
@@ -46,7 +46,7 @@ const embed = new EmbedBuilder()
       ]),
     },
     {
-      name: '🛡️ Moderation  ·  Manage Server',
+      name: 'Moderation  ·  Manage Server',
       value: block([
         '/admin log             record ticket activity',
         '/admin ban | unban     stop a member opening tickets',
@@ -55,7 +55,7 @@ const embed = new EmbedBuilder()
       ]),
     },
     {
-      name: '📚 Help articles & numbers',
+      name: 'Help articles & numbers',
       value: block([
         '/articles add | list | remove | link | unlink',
         '/stats                 counts, ratings, top staff',
@@ -64,7 +64,7 @@ const embed = new EmbedBuilder()
       ]),
     },
     {
-      name: '📝 Form questions',
+      name: 'Form questions',
       value:
         'Separate questions with `|` or a new line, 5 at most. Put options in brackets for a dropdown: ' +
         '`Platform? [PC, Console, Mobile]`',

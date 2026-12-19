@@ -226,12 +226,12 @@ async function list(i) {
   if (!rows.length) return reply(i, ui.info('No panels yet. Create one with `/setup` or `/panel create`.'));
   const lines = rows.map((p) => {
     const topics = topicsLib.forPanel(p.id);
-    const form = p.type === 'form' || p.form_enabled ? ' · 📝 form' : '';
+    const form = p.type === 'form' || p.form_enabled ? ' · form' : '';
     return `**#${p.id}** ${ui.trunc(p.title || 'Untitled panel', 40)}  ·  <#${p.channel_id}>  ·  ${p.type}${form}\n└ ${topics.length} topic${topics.length === 1 ? '' : 's'}: ${ui.trunc(topics.map((t) => t.label).join(', '), 120)}`;
   });
   return i.editReply({
     embeds: [
-      new EmbedBuilder().setColor(colors.primary).setTitle(`🎫 Panels (${rows.length})`).setDescription(ui.trunc(lines.join('\n\n'), 4000)).setFooter({ text: 'Edit any of them with /setup' }),
+      new EmbedBuilder().setColor(colors.primary).setTitle(`Panels (${rows.length})`).setDescription(ui.trunc(lines.join('\n\n'), 4000)).setFooter({ text: 'Edit any of them with /setup' }),
     ],
   });
 }

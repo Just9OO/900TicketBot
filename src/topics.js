@@ -88,7 +88,7 @@ function parseQuestions(raw) {
 }
 
 // A unicode emoji, or a custom one like <:name:123456789012345678>
-const EMOJI = /^(?:<a?:\w{2,32}:\d{17,20}>|\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*)$/u;
+const EMOJI = /^(?:<a?:\w{2,32}:\d{17,20}>|\p{Extended_Pictographic}(?:|\p{Extended_Pictographic}|\p{Emoji_Modifier})*)$/u;
 const isEmoji = (text) => EMOJI.test(String(text).trim());
 
 /** Effective settings for a ticket opened from `topic` on `panel`. */

@@ -110,10 +110,10 @@ const handlers = {
     const rows = q.listBans.all(i.guildId).filter((b) => !b.expires_at || b.expires_at > bans.nowSec());
     if (!rows.length) return reply(i, ui.info('Nobody is blocked from opening tickets.'));
     const lines = rows.map(
-      (b) => `⛔ <@${b.user_id}>  ·  ${b.expires_at ? `ends <t:${b.expires_at}:R>` : 'permanent'}${b.reason ? `\n└ ${ui.trunc(b.reason, 80)}` : ''}`,
+      (b) => `<@${b.user_id}>  ·  ${b.expires_at ? `ends <t:${b.expires_at}:R>` : 'permanent'}${b.reason ? `\n└ ${ui.trunc(b.reason, 80)}` : ''}`,
     );
     return i.reply({
-      embeds: [new EmbedBuilder().setColor(colors.primary).setTitle(`⛔ Blocked members (${rows.length})`).setDescription(ui.trunc(lines.join('\n'), 4000)).setFooter({ text: 'Lift a block with /admin unban' })],
+      embeds: [new EmbedBuilder().setColor(colors.primary).setTitle(`Blocked members (${rows.length})`).setDescription(ui.trunc(lines.join('\n'), 4000)).setFooter({ text: 'Lift a block with /admin unban' })],
       flags: EPH,
       allowedMentions: { parse: [] },
     });

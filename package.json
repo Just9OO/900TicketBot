@@ -26,8 +26,7 @@
   ],
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "check": "node scripts/check.js"
+    "dev": "node --watch src/index.js"
   },
   "engines": {
     "node": ">=22"

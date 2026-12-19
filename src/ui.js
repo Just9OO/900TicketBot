@@ -21,7 +21,7 @@ const pad = (n) => String(n).padStart(4, '0');
 const trunc = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 /** Builds a namespaced custom id, e.g. id('t', 3) -> "tk:t:3". */
 const id = (...parts) => ['tk', ...parts].join(':');
-const stars = (n) => '⭐'.repeat(n) + '☆'.repeat(5 - n);
+const stars = (n) => ''.repeat(n) + ''.repeat(5 - n);
 /** A bar like ▰▰▰▱▱ showing value out of max. */
 const meter = (value, max, width = 10) => {
   const filled = max > 0 ? Math.round((Math.min(value, max) / max) * width) : 0;
@@ -41,9 +41,9 @@ const kindName = (ticket) => (ticket.kind === 'application' ? 'Application' : 'T
 
 // ---------- small status embeds ----------
 const box = (color, description) => new EmbedBuilder().setColor(color).setDescription(description);
-const ok = (text) => box(colors.success, `✅ ${text}`);
-const fail = (text) => box(colors.danger, `❌ ${text}`);
-const warn = (text) => box(colors.warn, `⚠️ ${text}`);
+const ok = (text) => box(colors.success, `${text}`);
+const fail = (text) => box(colors.danger, `${text}`);
+const warn = (text) => box(colors.warn, `${text}`);
 const info = (text) => box(colors.primary, text);
 
 // ---------- panel ----------
@@ -94,10 +94,10 @@ const STYLES = {
 };
 
 const defaultEmoji = (panel, topic) =>
-  topic.kind === 'application' ? '📋' : panel.type === 'form' ? '📝' : '🎫';
+  topic.kind === 'application' ? '' : panel.type === 'form' ? '' : '';
 
 /**
- * Turns "🎫" or "<:name:123456789012345678>" into the object form Discord's components take.
+ * Turns "" or "<:name:123456789012345678>" into the object form Discord's components take.
  * An object is accepted by every discord.js version, unlike a bare string on dropdown options.
  */
 function emojiObject(text) {
@@ -114,14 +114,14 @@ function panelComponents(panel, topics) {
   if (panel.type === 'sidebar') {
     const menu = new StringSelectMenuBuilder()
       .setCustomId(id('tsel', panel.id))
-      .setPlaceholder('🎫 Choose a topic to open a ticket…')
+      .setPlaceholder('Choose a topic to open a ticket…')
       .addOptions(
         topics.map((t) => {
           const option = new StringSelectMenuOptionBuilder()
             .setLabel(trunc(t.label, 100))
             .setValue(String(t.id));
           if (t.description) option.setDescription(trunc(t.description, 100));
-          if (t.emoji) option.setEmoji(emojiObject(t.emoji));
+          if (t.emoji) option;
           return option;
         }),
       );
@@ -132,7 +132,6 @@ function panelComponents(panel, topics) {
     new ButtonBuilder()
       .setCustomId(id('t', t.id))
       .setLabel(trunc(t.label, 80))
-      .setEmoji(emojiObject(t.emoji || defaultEmoji(panel, t)))
       .setStyle(STYLES[t.button_style] ?? (t.kind === 'application' ? ButtonStyle.Success : ButtonStyle.Primary)),
   );
   const rows = [];
@@ -178,12 +177,12 @@ function questionEmbed(topicLabel, choices, answers) {
   const done = choices.filter((c, n) => answers[n] !== undefined).length;
   return new EmbedBuilder()
     .setColor(done === choices.length ? colors.success : colors.primary)
-    .setTitle(`📝 ${trunc(topicLabel, 190)}`)
+    .setTitle(`${trunc(topicLabel, 190)}`)
     .setDescription('Pick an answer in each menu below, then press **Continue**.')
     .addFields(
       choices.map((c, n) => ({
         name: trunc(c.label, 256),
-        value: answers[n] === undefined ? '⬜ *not answered yet*' : `✅ ${trunc(c.options[answers[n]], 1000)}`,
+        value: answers[n] === undefined ? '⬜ *not answered yet*' : `${trunc(c.options[answers[n]], 1000)}`,
       })),
     )
     .setFooter({ text: `${done} of ${choices.length} answered` });
@@ -206,7 +205,7 @@ function questionSelects(token, choices, answers) {
   );
   rows.push(
     new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(id('qgo', token)).setLabel('Continue').setEmoji('➡️').setStyle(ButtonStyle.Success),
+      new ButtonBuilder().setCustomId(id('qgo', token)).setLabel('Continue').setStyle(ButtonStyle.Success),
     ),
   );
   return rows;
@@ -215,13 +214,13 @@ function questionSelects(token, choices, answers) {
 // ---------- inside a ticket ----------
 /** The one-line state shown on the ticket's welcome message. It is edited as the ticket changes. */
 function statusText(ticket) {
-  if (ticket.status === 'closed') return '🔴 **Closed**';
+  if (ticket.status === 'closed') return '**Closed**';
   if (ticket.kind === 'application') {
-    if (ticket.app_status === 'accepted') return '🟢 **Accepted**';
-    if (ticket.app_status === 'denied') return '🔴 **Denied**';
-    return '🟡 **Waiting for review**';
+    if (ticket.app_status === 'accepted') return '**Accepted**';
+    if (ticket.app_status === 'denied') return '**Denied**';
+    return '**Waiting for review**';
   }
-  return ticket.claimed_by ? `🟢 **Claimed** by <@${ticket.claimed_by}>` : '🔵 **Open**, waiting for staff';
+  return ticket.claimed_by ? `**Claimed** by <@${ticket.claimed_by}>` : '**Open**, waiting for staff';
 }
 
 function statusColor(ticket) {
@@ -232,7 +231,7 @@ function statusColor(ticket) {
 }
 
 /** Updates the Status field and colour of a welcome embed in place (adds the field to old tickets). */
-const PRIORITIES = { low: '🟢 Low', high: '🟠 **High**', urgent: '🔴 **Urgent**' };
+const PRIORITIES = { low: 'Low', high: '**High**', urgent: '**Urgent**' };
 /** Text for a ticket's priority, or null when it is normal. */
 const priorityText = (ticket) => PRIORITIES[ticket.priority] ?? null;
 
@@ -242,7 +241,6 @@ const ticketLink = (guildId, channelId, label) =>
     new ButtonBuilder()
       .setStyle(ButtonStyle.Link)
       .setLabel(label)
-      .setEmoji('🎫')
       .setURL(`https://discord.com/channels/${guildId}/${channelId}`),
   );
 
@@ -263,7 +261,7 @@ function applyStatus(embed, ticket) {
 function welcomeEmbed(ticket, { text, fields = [], owner = null } = {}) {
   const embed = new EmbedBuilder()
     .setColor(colors.primary)
-    .setTitle(`${ticket.kind === 'application' ? '📋' : '🎫'} ${kindName(ticket)} #${pad(ticket.number)}`)
+    .setTitle(`${ticket.kind === 'application' ? '' : ''} ${kindName(ticket)} #${pad(ticket.number)}`)
     .setDescription(
       text || (ticket.kind === 'application' ? DEFAULT_APPLICATION_TEXT : DEFAULT_TICKET_TEXT),
     )
@@ -308,7 +306,6 @@ function controls(ticket) {
     new ButtonBuilder()
       .setCustomId(id('close'))
       .setLabel('Close')
-      .setEmoji('🔒')
       .setStyle(ButtonStyle.Danger),
   );
   if (ticket.claim_enabled) {
@@ -317,7 +314,6 @@ function controls(ticket) {
       new ButtonBuilder()
         .setCustomId(id('claim'))
         .setLabel(claimed ? 'Release' : 'Claim')
-        .setEmoji(claimed ? '🔓' : '🙋')
         .setStyle(claimed ? ButtonStyle.Secondary : ButtonStyle.Success),
     );
   }
@@ -329,12 +325,10 @@ function controls(ticket) {
         new ButtonBuilder()
           .setCustomId(id('app', 'accept'))
           .setLabel('Accept')
-          .setEmoji('✅')
           .setStyle(ButtonStyle.Success),
         new ButtonBuilder()
           .setCustomId(id('app', 'deny'))
           .setLabel('Deny')
-          .setEmoji('✖️')
           .setStyle(ButtonStyle.Danger),
       ),
     );
@@ -361,7 +355,7 @@ function closeModal() {
 function closedEmbed(ticket, closerId) {
   const embed = new EmbedBuilder()
     .setColor(colors.danger)
-    .setTitle(`🔒 ${kindName(ticket)} #${pad(ticket.number)} closed`)
+    .setTitle(`${kindName(ticket)} #${pad(ticket.number)} closed`)
     .setDescription('This conversation is now locked. A transcript has been saved if a transcript channel is set.')
     .addFields({ name: 'Closed by', value: `<@${closerId}>`, inline: true });
   if (ticket.created_at) {
@@ -378,12 +372,10 @@ function closedControls() {
       new ButtonBuilder()
         .setCustomId(id('reopen'))
         .setLabel('Reopen')
-        .setEmoji('🔓')
         .setStyle(ButtonStyle.Success),
       new ButtonBuilder()
         .setCustomId(id('delete'))
         .setLabel('Delete')
-        .setEmoji('🗑️')
         .setStyle(ButtonStyle.Danger),
     ),
   ];
@@ -410,7 +402,7 @@ function closeRequestEmbed(staffId, message) {
   if (message) text += `\n\n> ${trunc(message, 1000).replace(/\n/g, '\n> ')}`;
   return new EmbedBuilder()
     .setColor(colors.warn)
-    .setTitle('🙋 Is your issue resolved?')
+    .setTitle('Is your issue resolved?')
     .setDescription(text)
     .setFooter({ text: 'Only the person who opened the ticket can answer.' });
 }
@@ -421,12 +413,10 @@ function closeRequestButtons() {
       new ButtonBuilder()
         .setCustomId(id('crq', 'yes'))
         .setLabel('Yes, close it')
-        .setEmoji('✅')
         .setStyle(ButtonStyle.Success),
       new ButtonBuilder()
         .setCustomId(id('crq', 'no'))
         .setLabel('No, keep it open')
-        .setEmoji('❌')
         .setStyle(ButtonStyle.Danger),
     ),
   ];
@@ -436,9 +426,9 @@ function closeRequestButtons() {
 function decisionEmbed(accepted, staffId, note) {
   const embed = new EmbedBuilder()
     .setColor(accepted ? colors.success : colors.danger)
-    .setTitle(accepted ? '🎉 Application accepted' : '📄 Application denied')
+    .setTitle(accepted ? 'Application accepted' : 'Application denied')
     .setDescription(`${accepted ? 'Accepted' : 'Denied'} by <@${staffId}>.`);
-  if (note) embed.addFields({ name: accepted ? '💬 Note' : '💬 Reason', value: trunc(note, 1024) });
+  if (note) embed.addFields({ name: accepted ? 'Note' : 'Reason', value: trunc(note, 1024) });
   return embed.setTimestamp();
 }
 
@@ -462,7 +452,7 @@ function denyModal() {
 function surveyEmbed(survey, guildName) {
   return new EmbedBuilder()
     .setColor(colors.primary)
-    .setTitle('⭐ How was your support?')
+    .setTitle('How was your support?')
     .setDescription(
       `Your ticket **#${pad(survey.ticket_number)}** in **${trunc(guildName, 100)}** was closed.\n` +
         'Tap a number to rate the help you received, **1** (poor) to **5** (great).',
@@ -476,7 +466,6 @@ function surveyButtons(surveyId) {
         new ButtonBuilder()
           .setCustomId(id('rate', surveyId, n))
           .setLabel(String(n))
-          .setEmoji('⭐')
           .setStyle(ButtonStyle.Secondary),
       ),
     ),
@@ -537,7 +526,7 @@ function kbEmbed(article, max = 4000) {
 }
 
 const kbIntroEmbed = () =>
-  info('📚 **These articles might help while you wait.** If one solves it, you can close the ticket.');
+  info('**These articles might help while you wait.** If one solves it, you can close the ticket.');
 
 function kbGateButtons(token) {
   return [
@@ -545,12 +534,10 @@ function kbGateButtons(token) {
       new ButtonBuilder()
         .setCustomId(id('kbdone', token))
         .setLabel('That solved it')
-        .setEmoji('✅')
         .setStyle(ButtonStyle.Success),
       new ButtonBuilder()
         .setCustomId(id('kbgo', token))
         .setLabel('Open a ticket anyway')
-        .setEmoji('🎫')
         .setStyle(ButtonStyle.Secondary),
     ),
   ];

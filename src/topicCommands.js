@@ -179,7 +179,7 @@ async function build(i, base, me, panel) {
   const emoji = text(i, 'emoji');
   if (emoji !== undefined) {
     if (emoji !== null && !topicsLib.isEmoji(emoji)) {
-      return { error: 'That is not an emoji. Use a normal emoji like 🎫, or a custom one like `<:name:123456789012345678>`.' };
+      return { error: 'That is not an emoji. Use a normal emoji, or a custom one like `<:name:123456789012345678>`.' };
     }
     t.emoji = emoji;
   }
@@ -266,7 +266,7 @@ async function add(i) {
     i,
     ui.ok(
       `Added **${built.topic.label}** (topic #${Number(result.lastInsertRowid)}) to panel #${panel.id}.` +
-        (refreshed ? '' : '\n⚠️ I could not update the panel message. Check it still exists.'),
+        (refreshed ? '' : '\nI could not update the panel message. Check it still exists.'),
     ),
   );
 }
@@ -288,7 +288,7 @@ async function edit(i) {
     i,
     ui.ok(
       `Updated **${built.topic.label}**.` +
-        (refreshed ? '' : '\n⚠️ I could not update the panel message. Check it still exists.'),
+        (refreshed ? '' : '\nI could not update the panel message. Check it still exists.'),
     ),
   );
 }
@@ -340,7 +340,7 @@ async function list(i) {
     embeds: [
       new EmbedBuilder()
         .setColor(colors.primary)
-        .setTitle('📑 Ticket topics')
+        .setTitle('Ticket topics')
         .setDescription(ui.trunc(lines.join('\n'), 4000))
         .setFooter({ text: 'Empty settings use the panel\'s.' }),
     ],
