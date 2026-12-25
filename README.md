@@ -1,8 +1,22 @@
+<div align="center">
+
 # 900TicketBot
 
-A self-hosted Discord ticket bot. Members open private channels from a panel, staff claim and close them, and each ticket gets a status, a transcript and a log entry. Setup is done from a `/setup` dashboard inside Discord.
+**Ticket panels, forms and staff applications for Discord, set up from a /setup dashboard.**
 
-![Ticket Bot](docs/banner.png)
+![Node](https://img.shields.io/badge/Node.js-22%2B-22C55E)
+![discord.js](https://img.shields.io/badge/discord.js-14-5865F2)
+![Database](https://img.shields.io/badge/Database-SQLite-3B82F6)
+![Intents](https://img.shields.io/badge/Privileged%20intents-none-F97316)
+![License](https://img.shields.io/badge/License-MIT-8B919C)
+
+[Features](#features) · [Setup](#setup) · [Using it](#using-it) · [Commands](#commands) · [Troubleshooting](#troubleshooting)
+
+<img src="docs/banner.png" width="100%" alt="900TicketBot">
+
+</div>
+
+---
 
 ## Features
 
@@ -52,7 +66,7 @@ https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=268561
 ### 3. Install and run
 
 ```bash
-git clone https://github.com/Just900/900TicketBot.git
+git clone https://github.com/Just9OO/900TicketBot.git
 cd 900TicketBot
 npm install
 cp .env.example .env     # add your token
@@ -230,4 +244,4 @@ A new command is one file in `src/commands/` exporting `data` and `execute(inter
 
 ## License
 
-MIT
+[MIT](LICENSE)
