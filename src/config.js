@@ -19,10 +19,11 @@ module.exports = {
   createCooldownMs: int(process.env.CREATE_COOLDOWN_SECONDS, 10) * 1000,
   deleteDelayMs: 5000,
   colors: {
-    primary: 0x5865f2,
+    primary: 0xe8381f,
     success: 0x57f287,
     danger: 0xed4245,
     warn: 0xfee75c,
     neutral: 0x2b2d31,
+    closed: 0x4e5058,
   },
 };

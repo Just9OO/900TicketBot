@@ -109,32 +109,36 @@ function renderMessages(messages) {
 
 const CSS = `
 *{box-sizing:border-box}
-body{margin:0;background:#313338;color:#dbdee1;font:15px/1.45 "gg sans","Segoe UI",system-ui,sans-serif}
-header{padding:20px 24px;background:#2b2d31;border-bottom:1px solid #1e1f22}
-header h1{margin:0 0 6px;font-size:20px;color:#fff}
-header dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:0;font-size:13px;color:#b5bac1}
-header dt{font-weight:600}header dd{margin:0}
-main{padding:16px 24px 40px;max-width:980px;margin:0 auto}
-.msg{display:flex;gap:14px;padding:3px 0;margin-top:14px}
+body{margin:0;background:#0e0e12;color:#dcdde1;font:15px/1.5 "gg sans","Segoe UI",system-ui,sans-serif}
+header{max-width:980px;margin:24px auto 0;padding:22px 26px;background:#17171d;border:1px solid #26262e;border-top:3px solid #e8381f;border-radius:14px}
+header h1{margin:0 0 14px;font-size:22px;color:#fff;letter-spacing:.3px}
+header dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0}
+header dl div{background:#101015;border:1px solid #23232b;border-radius:9px;padding:8px 12px;min-width:0}
+header dt{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8b8d98}
+header dd{margin:2px 0 0;font-size:14px;overflow-wrap:anywhere}
+main{padding:12px 26px 30px;max-width:980px;margin:0 auto}
+.msg{display:flex;gap:14px;padding:3px 8px;margin-top:14px;border-radius:8px}
+.msg:hover{background:#15151b}
 .msg.cont{margin-top:0}
 .av{width:40px;height:40px;border-radius:50%;flex:none}
 .gutter{width:40px;flex:none}
 .body{min-width:0;flex:1}
-.head{display:flex;align-items:baseline;gap:8px}
+.head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .name{font-weight:600;color:#fff}
-.time{font-size:11px;color:#949ba4}
-.bot{background:#5865f2;color:#fff;font-size:10px;border-radius:3px;padding:0 4px}
+.time{font-size:11px;color:#8b8d98}
+.bot{background:#e8381f;color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:0 5px}
 .txt{word-wrap:break-word;overflow-wrap:anywhere}
-a{color:#00a8fc}
-code{background:#1e1f22;border-radius:3px;padding:1px 4px;font-size:13px}
-pre{background:#1e1f22;border:1px solid #1a1b1e;border-radius:4px;padding:8px;overflow:auto;margin:4px 0;white-space:pre-wrap}
-.att{max-width:420px;max-height:320px;border-radius:6px;margin-top:4px;display:block}
+a{color:#ff8a5c}
+code{background:#1c1c23;border-radius:4px;padding:1px 5px;font-size:13px}
+pre{background:#15151b;border:1px solid #26262e;border-radius:8px;padding:10px;overflow:auto;margin:4px 0;white-space:pre-wrap}
+.att{max-width:min(420px,100%);max-height:320px;border-radius:8px;margin-top:4px;display:block}
 .file{margin-top:4px;font-size:13px}
-.embed{border-left:4px solid #4f545c;background:#2b2d31;border-radius:4px;padding:8px 12px;margin-top:4px;max-width:520px}
+.embed{border-left:4px solid #4f545c;background:#17171d;border-radius:8px;padding:10px 14px;margin-top:6px;max-width:520px}
 .et{font-weight:600;color:#fff;margin-bottom:4px}
-.ef{margin-top:6px;font-size:13px}
-.note{margin:14px 0;padding:8px 12px;background:#4a3b12;border-radius:4px;color:#fee75c;font-size:13px}
-footer{text-align:center;color:#6d6f78;font-size:12px;padding:20px}
+.ef{margin-top:8px;font-size:13px}
+.note{margin:14px 0;padding:10px 14px;background:#3a2f10;border-radius:8px;color:#fee75c;font-size:13px}
+footer{text-align:center;color:#6b6d77;font-size:12px;padding:20px}
+@media(max-width:1030px){header{margin:12px 12px 0}main{padding:12px 8px 30px}}
 `;
 
 function renderTranscript({ guildName, ticket, ownerName, messages, truncated = false, generatedAt = Date.now() }) {
@@ -160,7 +164,7 @@ function renderTranscript({ guildName, ticket, ownerName, messages, truncated = 
 <style>${CSS}</style></head>
 <body>
 <header><h1>Ticket #${number} transcript</h1><dl>
-${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('\n')}
+${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
 </dl></header>
 <main>${note}
 ${renderMessages(messages)}

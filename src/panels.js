@@ -230,7 +230,7 @@ async function updatePanel(client, guild, panel, spec, byUserId) {
   const refreshed = await tickets.refreshPanel(client, q.getPanel.get(panel.id));
   log.event(client, guild.id, {
     title: `Panel #${panel.id} edited`,
-    color: 0x5865f2,
+    color: 0xe8381f,
     fields: [{ name: 'By', value: `<@${byUserId}>` }, { name: 'Channel', value: `<#${panel.channel_id}>` }],
   });
   return { categories: made.length, refreshed };

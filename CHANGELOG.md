@@ -6,8 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## Unreleased
 
 ### Changed
-- Plainer Discord UI: emojis removed from embeds, buttons and menus. Topic emojis you set yourself are unchanged.
+- Plainer Discord UI: decorative emojis removed from embeds, buttons and menus.
 - README rewritten, banner redrawn.
+- New default color (900 red) for panels and tickets. Ticket buttons with no color set are now grey, and closed tickets show in grey.
+- Panel buttons show the topic emoji.
+- Restyled HTML transcripts.
+
+### Fixed
+- Topic emojis missing from dropdowns, blank rating stars and leaderboard medals, stray characters in titles, and compound emojis being rejected.
 
 ### Removed
 - Contributing guide, security policy, Dependabot config, issue and PR templates, and the `check` script. CI now runs `node --check` on every source file.

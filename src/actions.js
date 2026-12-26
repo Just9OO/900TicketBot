@@ -58,7 +58,7 @@ async function claim(i) {
     ],
   });
   tickets.refreshWelcome(i.channel, { ...ticket, claimed_by: next }).catch(() => {});
-  logTicket(i, ticket, next ? 'claimed' : 'released', 0x5865f2);
+  logTicket(i, ticket, next ? 'claimed' : 'released', config.colors.primary);
 }
 
 /** /ticket transfer: hand a ticket to another member of the staff role. */
@@ -79,7 +79,7 @@ async function transfer(i) {
   q.setClaimed.run(user.id, ticket.id);
   await i.reply({ embeds: [ui.ok(`<@${i.user.id}> handed this ticket to <@${user.id}>.`)] });
   tickets.refreshWelcome(i.channel, { ...ticket, claimed_by: user.id }).catch(() => {});
-  logTicket(i, ticket, 'transferred', 0x5865f2, [{ name: 'To', value: `<@${user.id}>` }]);
+  logTicket(i, ticket, 'transferred', config.colors.primary, [{ name: 'To', value: `<@${user.id}>` }]);
 }
 
 /** /ticket priority: mark how urgent a ticket is. Shown on the ticket's first message. */
@@ -104,7 +104,7 @@ async function info(i) {
   if (!ticket) return;
   const embed = new EmbedBuilder()
     .setColor(ui.statusColor(ticket))
-    .setTitle(`ℹ${label(ticket)}`)
+    .setTitle(label(ticket))
     .addFields(
       { name: 'Opened by', value: `<@${ticket.owner_id}>`, inline: true },
       { name: 'Status', value: ui.statusText(ticket), inline: true },
@@ -202,7 +202,7 @@ async function addUser(i) {
     embeds: [ui.ok(`Added <@${user.id}> to the ticket.`)],
     allowedMentions: { users: [user.id] },
   });
-  logTicket(i, ticket, 'user added', 0x5865f2, [{ name: 'Added', value: `<@${user.id}>` }]);
+  logTicket(i, ticket, 'user added', config.colors.primary, [{ name: 'Added', value: `<@${user.id}>` }]);
 }
 
 async function removeUser(i) {
@@ -218,7 +218,7 @@ async function removeUser(i) {
 
   await i.channel.permissionOverwrites.delete(user.id, `Removed by ${i.user.username}`);
   await i.reply({ embeds: [ui.ok(`Removed <@${user.id}> from the ticket.`)] });
-  logTicket(i, ticket, 'user removed', 0x5865f2, [{ name: 'Removed', value: `<@${user.id}>` }]);
+  logTicket(i, ticket, 'user removed', config.colors.primary, [{ name: 'Removed', value: `<@${user.id}>` }]);
 }
 
 async function rename(i) {
@@ -237,7 +237,7 @@ async function rename(i) {
   const renaming = i.channel.setName(name, `Renamed by ${i.user.username}`).then(() => true);
   renaming.catch(() => {}); // a late failure after the timeout below must not crash the process
   const done = await Promise.race([renaming, sleep(8000).then(() => false)]);
-  logTicket(i, ticket, 'renamed', 0x5865f2, [{ name: 'New name', value: `#${name}` }]);
+  logTicket(i, ticket, 'renamed', config.colors.primary, [{ name: 'New name', value: `#${name}` }]);
 
   await i.editReply({
     embeds: [

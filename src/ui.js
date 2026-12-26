@@ -21,7 +21,7 @@ const pad = (n) => String(n).padStart(4, '0');
 const trunc = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 /** Builds a namespaced custom id, e.g. id('t', 3) -> "tk:t:3". */
 const id = (...parts) => ['tk', ...parts].join(':');
-const stars = (n) => ''.repeat(n) + ''.repeat(5 - n);
+const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 /** A bar like ▰▰▰▱▱ showing value out of max. */
 const meter = (value, max, width = 10) => {
   const filled = max > 0 ? Math.round((Math.min(value, max) / max) * width) : 0;
@@ -93,11 +93,8 @@ const STYLES = {
   danger: ButtonStyle.Danger,
 };
 
-const defaultEmoji = (panel, topic) =>
-  topic.kind === 'application' ? '' : panel.type === 'form' ? '' : '';
-
 /**
- * Turns "" or "<:name:123456789012345678>" into the object form Discord's components take.
+ * Turns a unicode emoji or "<:name:123456789012345678>" into the object form Discord's components take.
  * An object is accepted by every discord.js version, unlike a bare string on dropdown options.
  */
 function emojiObject(text) {
@@ -121,19 +118,21 @@ function panelComponents(panel, topics) {
             .setLabel(trunc(t.label, 100))
             .setValue(String(t.id));
           if (t.description) option.setDescription(trunc(t.description, 100));
-          if (t.emoji) option;
+          if (t.emoji) option.setEmoji(emojiObject(t.emoji));
           return option;
         }),
       );
     return [new ActionRowBuilder().addComponents(menu)];
   }
 
-  const buttons = topics.map((t) =>
-    new ButtonBuilder()
+  const buttons = topics.map((t) => {
+    const button = new ButtonBuilder()
       .setCustomId(id('t', t.id))
       .setLabel(trunc(t.label, 80))
-      .setStyle(STYLES[t.button_style] ?? (t.kind === 'application' ? ButtonStyle.Success : ButtonStyle.Primary)),
-  );
+      .setStyle(STYLES[t.button_style] ?? (t.kind === 'application' ? ButtonStyle.Success : ButtonStyle.Secondary));
+    if (t.emoji) button.setEmoji(emojiObject(t.emoji));
+    return button;
+  });
   const rows = [];
   for (let i = 0; i < buttons.length; i += 5) {
     rows.push(new ActionRowBuilder().addComponents(buttons.slice(i, i + 5)));
@@ -177,7 +176,7 @@ function questionEmbed(topicLabel, choices, answers) {
   const done = choices.filter((c, n) => answers[n] !== undefined).length;
   return new EmbedBuilder()
     .setColor(done === choices.length ? colors.success : colors.primary)
-    .setTitle(`${trunc(topicLabel, 190)}`)
+    .setTitle(trunc(topicLabel, 190))
     .setDescription('Pick an answer in each menu below, then press **Continue**.')
     .addFields(
       choices.map((c, n) => ({
@@ -224,7 +223,8 @@ function statusText(ticket) {
 }
 
 function statusColor(ticket) {
-  if (ticket.status === 'closed' || ticket.app_status === 'denied') return colors.danger;
+  if (ticket.status === 'closed') return colors.closed;
+  if (ticket.app_status === 'denied') return colors.danger;
   if (ticket.claimed_by || ticket.app_status === 'accepted') return colors.success;
   if (ticket.kind === 'application') return colors.warn;
   return colors.primary;
@@ -261,7 +261,7 @@ function applyStatus(embed, ticket) {
 function welcomeEmbed(ticket, { text, fields = [], owner = null } = {}) {
   const embed = new EmbedBuilder()
     .setColor(colors.primary)
-    .setTitle(`${ticket.kind === 'application' ? '' : ''} ${kindName(ticket)} #${pad(ticket.number)}`)
+    .setTitle(`${kindName(ticket)} #${pad(ticket.number)}`)
     .setDescription(
       text || (ticket.kind === 'application' ? DEFAULT_APPLICATION_TEXT : DEFAULT_TICKET_TEXT),
     )
@@ -354,7 +354,7 @@ function closeModal() {
 
 function closedEmbed(ticket, closerId) {
   const embed = new EmbedBuilder()
-    .setColor(colors.danger)
+    .setColor(colors.closed)
     .setTitle(`${kindName(ticket)} #${pad(ticket.number)} closed`)
     .setDescription('This conversation is now locked. A transcript has been saved if a transcript channel is set.')
     .addFields({ name: 'Closed by', value: `<@${closerId}>`, inline: true });

@@ -33,7 +33,7 @@ module.exports = {
 
     const totalOpen = count.ticket.open + count.application.open;
     const totalClosed = count.ticket.closed + count.application.closed;
-    const medals = ['', '', ''];
+    const medals = ['**1.**', '**2.**', '**3.**'];
     const bar = (avg) => `${ui.stars(Math.round(avg))}\n${ui.meter(avg, 5)}  **${avg.toFixed(2)}** / 5`;
 
     const embed = new EmbedBuilder()
